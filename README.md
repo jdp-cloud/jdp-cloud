@@ -1,12 +1,12 @@
 # Hi, I'm Jacques Payne 👋
 
-Clinical operations leader (former Associate Director) with 15+ years running Phase I–III trials for sponsors and CROs, now building secure cloud and AI automation for clinical research.
+Clinical operations leader and cloud/DevSecOps engineer. I spent 15+ years running Phase I–III trials (former Associate Director, Clinical Operations), and since 2024 I've built secure CI/CD pipelines, Kubernetes platforms and Terraform on AWS, including AI-assisted automation for clinical research.
 
-I've led global Phase III oncology trials, first-in-human studies and CRO oversight, and kept trials inspection-ready. Since 2024 I've built hands-on cloud, AI and security skills, and I use them to automate the oversight work I used to do by hand: eTMF completeness checks, study metrics and risk-based monitoring. Every project here runs on synthetic data and shows its evidence: test results, pipeline runs, screenshots and stated limitations.
+Every project here is hands-on and shows its evidence: pipeline runs, scan results, test output, screenshots and stated limitations. My audit- and inspection-ready background shapes how I build: security gates that actually block, least-privilege access, documented runbooks, and honest notes on what I'd change for production.
 
 AWS Certified Solutions Architect – Associate · AWS Certified Machine Learning Engineer – Associate · OCI 2025 Generative AI Professional
 
-📍 Little Rock, AR · open to fully remote clinical operations roles (Associate Director, Study Lead, Senior CTM) and clinical systems / cloud automation roles
+📍 Little Rock, AR · open to remote roles where clinical operations, cloud and compliance meet: clinical trial technology and implementation, DevSecOps and cloud engineering, and clinical operations leadership
 
 📂 [Cloud Engineering Portfolio](https://github.com/jdp-cloud/cloud-engineering-portfolio) · 💼 [LinkedIn](https://www.linkedin.com/in/jacques-payne-1ba7b43) · 📫 jacques.payne@gmail.com
 
@@ -17,12 +17,12 @@ Eight projects, each with its own README, evidence and stated limitations.
 | | Project | In one line |
 | --- | --- | --- |
 | 📋 | [eTMF Inspection Readiness Checker](https://github.com/jdp-cloud/cloud-engineering-portfolio/tree/main/projects/08-etmf-readiness-checker) | Checks a synthetic eTMF index against DIA TMF Reference Model rules and flags missing, expired and late documents by severity, with site, country and study readiness scores. Serverless on AWS (S3, Lambda, EventBridge) in Terraform, 17 passing tests. Built from my Merck eTMF inspection-readiness work. |
-| 🚀 | [**GitHub Actions to ECS CI/CD Pipeline**](https://github.com/jdp-cloud/cloud-engineering-portfolio/tree/main/projects/07-github-actions-ecs-cicd-pipeline) | GitHub Actions workflows that build the API and web images once and promote the same digest from ECS staging to production behind a required reviewer, using OIDC instead of stored AWS keys. Pull requests must pass tests, Checkov, gitleaks and a Trivy image scan, which blocked a real HIGH apt CVE in the base image that I patched and documented. Staging was stood up in Terraform and torn down; I traced a failed Fargate web deployment to the task hostname breaking the container health check. The end-to-end pipeline deploy is not yet demonstrated. |
-🛡️ | [**WAF to Bedrock to SOAR Pipeline**](https://github.com/jdp-cloud/cloud-engineering-portfolio/tree/main/projects/04-waf-bedrock-threat-correlation-and-soar-pipeline) | AWS WAF logs become scored findings and incidents through Lambda and EventBridge. Amazon Bedrock only explains: deterministic code decides, and containment is never automated. Cognito MFA and group-based access protect the API. 75 Terraform resources, deployed and destroyed. Based on a class group lab, with my changes and limitations documented. |
 | 🔍 | [**Local DevSecOps Pipeline with Jenkins**](https://github.com/jdp-cloud/cloud-engineering-portfolio/tree/main/projects/06-jenkins-devsecops-ci-cd-pipeline) | A 12-stage Jenkins pipeline with SonarQube, gitleaks, Trivy and OWASP ZAP. One run was blocked by Trivy with 5 HIGH findings, and the fixed run passed all 12 stages on 2026-10-03. A rerun on 2026-10-04 was blocked by a new Trivy finding in the base image; after a Dockerfile fix it passed all 12 stages again ([details](https://github.com/jdp-cloud/cloud-engineering-portfolio/blob/main/projects/06-jenkins-devsecops-ci-cd-pipeline/evidence/base-image-fix-2026-10-04/README.md)). Local lab, deployed and torn down. Based on a class exercise. |
+| 🚀 | [**GitHub Actions to ECS CI/CD Pipeline**](https://github.com/jdp-cloud/cloud-engineering-portfolio/tree/main/projects/07-github-actions-ecs-cicd-pipeline) | GitHub Actions workflows that build the API and web images once and promote the same digest from ECS staging to production behind a required reviewer, using OIDC instead of stored AWS keys. Pull requests must pass tests, Checkov, gitleaks and a Trivy image scan, which blocked a real HIGH apt CVE in the base image that I patched and documented. Staging was stood up in Terraform and torn down; I traced a failed Fargate web deployment to the task hostname breaking the container health check. The end-to-end pipeline deploy is not yet demonstrated. |
+| 🔁 | [**Argo CD GitOps and RBAC**](https://github.com/jdp-cloud/cloud-engineering-portfolio/tree/main/projects/02-argocd-gitops) | Drift self-healing, per-environment `AppProject` boundaries, and a restricted role that is denied prod sync while admin succeeds. Real allow and deny tests. |
+| 🛡️ | [**WAF to Bedrock to SOAR Pipeline**](https://github.com/jdp-cloud/cloud-engineering-portfolio/tree/main/projects/04-waf-bedrock-threat-correlation-and-soar-pipeline) | AWS WAF logs become scored findings and incidents through Lambda and EventBridge. Amazon Bedrock only explains: deterministic code decides, and containment is never automated. Cognito MFA and group-based access protect the API. 75 Terraform resources, deployed and destroyed. Based on a class group lab, with my changes and limitations documented. |
 | 🌏 | [**Multi-Region Hub-and-Spoke SIEM**](https://github.com/jdp-cloud/cloud-engineering-portfolio/tree/main/projects/03-multi-region-hub-and-spoke-web-application-with-centralized-siem) | Seven-region AWS Transit Gateway network with centralized Loki/Grafana logging, no SSH (Session Manager only), IMDSv2 and checksum-verified downloads. Terraform modules replaced six copy-pasted region files. Deployed, verified, destroyed and costed: screenshots and a cost breakdown are in the project. |
 | 🔗 | [**GCP to AWS HA VPN with BGP**](https://github.com/jdp-cloud/cloud-engineering-portfolio/tree/main/projects/05-gcp-to-aws-ha-vpn-secure-connectivity) | 64 Terraform resources connect a Google Cloud VPC to an AWS Transit Gateway. 4 of 4 tunnels established, 4 BGP peers up, and cross-cloud ping working in both directions. Deployed and destroyed. Based on a class group lab. |
-| 🔁 | [**Argo CD GitOps and RBAC**](https://github.com/jdp-cloud/cloud-engineering-portfolio/tree/main/projects/02-argocd-gitops) | Drift self-healing, per-environment `AppProject` boundaries, and a restricted role that is denied prod sync while admin succeeds. Real allow and deny tests. |
 | ☸️ | [**Kubernetes Stateful Application**](https://github.com/jdp-cloud/cloud-engineering-portfolio/tree/main/projects/01-kubernetes-stateful-application) | Splunk as a StatefulSet with a non-root security context and a runtime-created secret. Data proven to survive pod deletion. |
 
 ### 🧰 Toolbox
@@ -30,9 +30,9 @@ Eight projects, each with its own README, evidence and stated limitations.
 | Area | Tools |
 | --- | --- |
 | Cloud | AWS (Transit Gateway, VPC, ALB, ECS Fargate, ECR, SSM Session Manager, IAM, WAF, Lambda, EventBridge, S3, Cognito, Bedrock) · GCP · HA VPN · BGP |
-| IaC & CI/CD | Terraform (modules, provider aliases, remote state) · GitHub Actions (OIDC, environments, required reviewers) · Jenkins (configuration as code) · Argo CD · Docker Compose |
+| IaC & CI/CD | Terraform (modules, provider aliases, remote state) · GitHub Actions (OIDC, environments, required reviewers) · Jenkins (configuration as code) · Argo CD · Docker · Docker Compose |
 | Kubernetes | Minikube · StatefulSets · RBAC · AppProject policy |
-| Security & observability | Least-privilege network design · IMDSv2 · SonarQube · Trivy · gitleaks · Checkov · OWASP ZAP · Splunk · Grafana Loki · Promtail |
+| Security & observability | Least-privilege network design · IMDSv2 · SonarQube · Trivy · Snyk · gitleaks · Checkov · OWASP ZAP · Splunk · Grafana Loki · Promtail |
 
 ### 🎓 Certifications
 
@@ -45,6 +45,6 @@ Eight projects, each with its own README, evidence and stated limitations.
 
 ### 🚧 Next
 
-Extending the Jenkins pipeline with dependency scanning (Snyk) and automatic ticket creation when a gate fails, plus Kubernetes ingress, TLS and policy labs.
+Ansible and Helm, Kubernetes ingress and TLS with cert-manager, policy labs (OPA), and a Terraform deployment pipeline in Jenkins with an approval gate.
 
 <sub>New projects are added to the portfolio regularly. Earlier coursework lives in [jdpayne68](https://github.com/jdpayne68).</sub>
